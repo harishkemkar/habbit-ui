@@ -1,11 +1,14 @@
 import React from "react";
 import "./App.css";
+
 import HabitForm from "./components/HabitForm";
 import HabitList from "./components/HabitList";
 import UpdateHabit from "./components/UpdateHabit";
+import Dashboard from "./components/Dashboard";
 
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
+
 import {
   AppBar,
   Toolbar,
@@ -15,20 +18,19 @@ import {
   Paper
 } from "@mui/material";
 
-// Define a custom theme with colors
 const theme = createTheme({
   palette: {
     primary: {
-      main: "#1976d2" // blue
+      main: "#1976d2"
     },
     secondary: {
-      main: "#9c27b0" // purple
+      main: "#9c27b0"
     },
     error: {
-      main: "#d32f2f" // red
+      main: "#d32f2f"
     },
     success: {
-      main: "#2e7d32" // green
+      main: "#2e7d32"
     }
   }
 });
@@ -38,7 +40,6 @@ function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
 
-      {/* Top Navigation Bar */}
       <AppBar position="static">
         <Toolbar>
           <Typography variant="h6" sx={{ flexGrow: 1 }}>
@@ -47,44 +48,61 @@ function App() {
         </Toolbar>
       </AppBar>
 
-      {/* 🔹 Add the test line here */}
-      <Typography variant="h4" color="primary" sx={{ mt: 2, textAlign: "center" }}>
-      This should be blue
-      </Typography>
+      <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
 
-      {/* Main Content */}
-      <Container sx={{ mt: 4 }}>
-        <Grid container spacing={4}>
-          {/* Add Habit Section */}
+        {/* Dashboard Section */}
+        <Dashboard />
+
+        {/* Existing CRUD Functionality */}
+        <Grid container spacing={4} sx={{ mt: 2 }}>
+
+          {/* Create Habit */}
           <Grid item xs={12} md={6}>
             <Paper elevation={3} sx={{ p: 3 }}>
-              <Typography variant="h5" color="secondary" gutterBottom>
-                Add a New Habit
+              <Typography
+                variant="h5"
+                color="secondary"
+                gutterBottom
+              >
+                Add New Habit
               </Typography>
+
               <HabitForm />
             </Paper>
           </Grid>
 
-          {/* Search & Manage Habits Section */}
+          {/* Search Habit */}
           <Grid item xs={12} md={6}>
             <Paper elevation={3} sx={{ p: 3 }}>
-              <Typography variant="h5" color="secondary" gutterBottom>
+              <Typography
+                variant="h5"
+                color="secondary"
+                gutterBottom
+              >
                 Search & Manage Habits
               </Typography>
+
               <HabitList />
             </Paper>
           </Grid>
 
-          {/* Update Habit Section */}
+          {/* Update Habit */}
           <Grid item xs={12}>
             <Paper elevation={3} sx={{ p: 3 }}>
-              <Typography variant="h5" color="secondary" gutterBottom>
+              <Typography
+                variant="h5"
+                color="secondary"
+                gutterBottom
+              >
                 Update Habit Status
               </Typography>
+
               <UpdateHabit />
             </Paper>
           </Grid>
+
         </Grid>
+
       </Container>
     </ThemeProvider>
   );
