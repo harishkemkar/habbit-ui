@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import axios from "axios";
+
 import {
   Container,
   Grid,
@@ -12,23 +15,48 @@ import StatsCard from "./StatsCard";
 import HabitCard from "./HabitCard";
 
 export default function Dashboard() {
-  const todayProgress = 50;
+  const [habits, setHabits] = useState([]);
+
+  useEffect(() => {
+    axios
+      .get(`${process.env.REACT_APP_API_BASE_URL}/habits`)
+      .then((response) => {
+        setHabits(response.data);
+      })
+      .catch((error) => {
+        console.error("Error loading habits:", error);
+      });
+  }, []);
+
+  const totalHabits = habits.length;
+
+  const activeHabits = habits.filter(
+    (habit) => habit.status === "active"
+  ).length;
+
+  const dailyHabits = habits.filter(
+    (habit) => habit.frequency === "daily"
+  ).length;
+
+  const weeklyHabits = habits.filter(
+    (habit) => habit.frequency === "weekly"
+  ).length;
+
+  const todayProgress =
+    totalHabits > 0
+      ? Math.round((activeHabits / totalHabits) * 100)
+      : 0;
 
   return (
     <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
-      <Typography variant="h3" gutterBottom>
-        Habit Tracker
-      </Typography>
-
       <Typography
-        variant="h6"
+        variant="h5"
         color="text.secondary"
         gutterBottom
       >
         Good Morning Harish 👋
       </Typography>
 
-      {/* Progress Card */}
       <Card
         sx={{
           mt: 3,
@@ -60,70 +88,67 @@ export default function Dashboard() {
           </Typography>
 
           <Typography variant="h6" sx={{ mt: 2 }}>
-            🔥 Current Streak: 12 Days
+            🔥 Current Streak: Coming Soon
           </Typography>
         </CardContent>
       </Card>
 
-      {/* Statistics */}
       <Grid container spacing={3}>
         <Grid item xs={12} md={3}>
           <StatsCard
+            title="Total Habits"
+            value={totalHabits}
+          />
+        </Grid>
+
+        <Grid item xs={12} md={3}>
+          <StatsCard
             title="Active Habits"
-            value="5"
+            value={activeHabits}
           />
         </Grid>
 
         <Grid item xs={12} md={3}>
           <StatsCard
-            title="Completed Today"
-            value="2"
+            title="Daily Habits"
+            value={dailyHabits}
           />
         </Grid>
 
         <Grid item xs={12} md={3}>
           <StatsCard
-            title="Weekly Progress"
-            value="68%"
-          />
-        </Grid>
-
-        <Grid item xs={12} md={3}>
-          <StatsCard
-            title="Current Streak"
-            value="12"
+            title="Weekly Habits"
+            value={weeklyHabits}
           />
         </Grid>
       </Grid>
 
-      {/* Weekly Goals */}
       <Card sx={{ mt: 4 }}>
         <CardContent>
           <Typography variant="h5" gutterBottom>
-            This Week
+            Habit Summary
           </Typography>
 
           <Divider sx={{ mb: 3 }} />
 
           <Typography sx={{ mb: 2 }}>
-            📚 Reading &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4 / 5
+            Total Habits: {totalHabits}
           </Typography>
 
           <Typography sx={{ mb: 2 }}>
-            🚴 Cycling &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 6 / 7
+            Active Habits: {activeHabits}
           </Typography>
 
           <Typography sx={{ mb: 2 }}>
-            💪 Workout &nbsp;&nbsp;&nbsp; 3 / 4
+            Daily Habits: {dailyHabits}
           </Typography>
 
           <Typography>
-            🧘 Meditation &nbsp; 5 / 7
+            Weekly Habits: {weeklyHabits}
           </Typography>
         </CardContent>
       </Card>
 
-      {/* Today's Habits */}
       <Card sx={{ mt: 4 }}>
         <CardContent>
           <Typography variant="h5" gutterBottom>
@@ -132,29 +157,14 @@ export default function Dashboard() {
 
           <Divider sx={{ mb: 3 }} />
 
-          <HabitCard
-            title="🚴 Cycling"
-            frequency="Daily"
-            status="active"
-          />
-
-          <HabitCard
-            title="📚 Reading"
-            frequency="Daily"
-            status="active"
-          />
-
-          <HabitCard
-            title="💪 Workout"
-            frequency="Weekly"
-            status="pending"
-          />
-
-          <HabitCard
-            title="🚶 Walking"
-            frequency="Daily"
-            status="pending"
-          />
+          {habits.map((habit) => (
+            <HabitCard
+              key={habit.habit_id}
+              title={habit.title}
+              frequency={habit.frequency}
+              status={habit.status}
+            />
+          ))}
         </CardContent>
       </Card>
     </Container>
