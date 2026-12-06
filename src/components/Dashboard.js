@@ -178,12 +178,13 @@ export default function Dashboard() {
           <Divider sx={{ mb: 3 }} />
 
           {habits.map((habit) => (
-            <HabitCard
-              key={habit.habit_id}
-              title={habit.title}
-              frequency={habit.frequency}
-              status={habit.status}
-            />
+         <HabitCard
+          key={habit.habit_id}
+          habitId={habit.habit_id}
+          title={habit.title}
+          frequency={habit.frequency}
+          status={habit.status}
+/>
           ))}
         </CardContent>
       </Card>
