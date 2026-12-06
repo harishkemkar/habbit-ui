@@ -13,9 +13,11 @@ import {
 
 import StatsCard from "./StatsCard";
 import HabitCard from "./HabitCard";
+import { getCompletions } from "../api/habits";
 
 export default function Dashboard() {
   const [habits, setHabits] = useState([]);
+  const [completions, setCompletions] = useState([]);
 
   useEffect(() => {
     axios
@@ -26,7 +28,21 @@ export default function Dashboard() {
       .catch((error) => {
         console.error("Error loading habits:", error);
       });
+
+    getCompletions()
+      .then((response) => {
+        setCompletions(response.data);
+      })
+      .catch((error) => {
+        console.error("Error loading completions:", error);
+      });
   }, []);
+
+  const today = new Date().toISOString().split("T")[0];
+
+  const completedToday = completions.filter(
+    (completion) => completion.completion_date === today
+  ).length;
 
   const totalHabits = habits.length;
 
@@ -44,7 +60,7 @@ export default function Dashboard() {
 
   const todayProgress =
     totalHabits > 0
-      ? Math.round((activeHabits / totalHabits) * 100)
+      ? Math.round((completedToday / totalHabits) * 100)
       : 0;
 
   return (
@@ -110,8 +126,8 @@ export default function Dashboard() {
 
         <Grid item xs={12} md={3}>
           <StatsCard
-            title="Daily Habits"
-            value={dailyHabits}
+            title="Completed Today"
+            value={completedToday}
           />
         </Grid>
 
@@ -137,6 +153,10 @@ export default function Dashboard() {
 
           <Typography sx={{ mb: 2 }}>
             Active Habits: {activeHabits}
+          </Typography>
+
+          <Typography sx={{ mb: 2 }}>
+            Completed Today: {completedToday}
           </Typography>
 
           <Typography sx={{ mb: 2 }}>
