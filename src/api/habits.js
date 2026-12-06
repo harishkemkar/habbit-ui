@@ -13,3 +13,10 @@ export const updateHabit = (userId, habitId, habit) =>
 
 export const deleteHabit = (userId, habitId) =>
   axios.delete(`${API_BASE}/habits/${userId}/${habitId}`);
+
+
+export const getCompletions = () =>
+  axios.get(`${API_BASE}/completions`);
+
+export const completeHabit = (completion) =>
+  axios.post(`${API_BASE}/completions`, completion);
