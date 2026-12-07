@@ -15,6 +15,8 @@ export default function HabitCard({
   title,
   frequency,
   status,
+  weeklyCompleted = 0,
+  weeklyTarget = 7,
 }) {
   const handleComplete = async () => {
     const today = new Date()
@@ -34,6 +36,10 @@ export default function HabitCard({
       alert("Failed to mark habit as completed");
     }
   };
+
+  const progress = Math.round(
+    (weeklyCompleted / weeklyTarget) * 100
+  );
 
   return (
     <Card
@@ -84,7 +90,7 @@ export default function HabitCard({
 
         <LinearProgress
           variant="determinate"
-          value={35}
+          value={progress}
           sx={{
             height: 8,
             borderRadius: 5,
@@ -96,7 +102,7 @@ export default function HabitCard({
           variant="caption"
           color="text.secondary"
         >
-          2 / 7 completed this week
+          {weeklyCompleted} / {weeklyTarget} completed this week
         </Typography>
 
         <Stack
