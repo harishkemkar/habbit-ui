@@ -5,6 +5,7 @@ import {
   Chip,
   Stack,
   Button,
+  LinearProgress,
 } from "@mui/material";
 
 import { completeHabit } from "../api/habits";
@@ -35,25 +36,76 @@ export default function HabitCard({
   };
 
   return (
-    <Card elevation={3} sx={{ mb: 2 }}>
+    <Card
+      elevation={3}
+      sx={{
+        mb: 3,
+        borderRadius: 3,
+      }}
+    >
       <CardContent>
 
-        <Typography variant="h6">
+        <Typography
+          variant="h6"
+          fontWeight="bold"
+        >
           {title}
         </Typography>
 
         <Typography
           variant="body2"
           color="text.secondary"
-          sx={{ mb: 2 }}
+          sx={{ mt: 1 }}
         >
           Frequency: {frequency}
+        </Typography>
+
+        <Typography
+          variant="body2"
+          color="warning.main"
+          sx={{
+            mt: 1,
+            fontWeight: "bold",
+          }}
+        >
+          🔥 Streak: Coming Soon
+        </Typography>
+
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={{
+            mt: 2,
+            mb: 1,
+          }}
+        >
+          Weekly Progress
+        </Typography>
+
+        <LinearProgress
+          variant="determinate"
+          value={35}
+          sx={{
+            height: 8,
+            borderRadius: 5,
+            mb: 1,
+          }}
+        />
+
+        <Typography
+          variant="caption"
+          color="text.secondary"
+        >
+          2 / 7 completed this week
         </Typography>
 
         <Stack
           direction="row"
           spacing={1}
-          sx={{ mb: 2 }}
+          sx={{
+            mt: 2,
+            mb: 2,
+          }}
         >
           <Chip
             label={status}
@@ -68,6 +120,7 @@ export default function HabitCard({
         <Button
           variant="contained"
           color="success"
+          fullWidth
           onClick={handleComplete}
         >
           ✅ Complete Today
