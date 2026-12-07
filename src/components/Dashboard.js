@@ -14,6 +14,7 @@ import {
 import StatsCard from "./StatsCard";
 import HabitCard from "./HabitCard";
 import { getCompletions } from "../api/habits";
+import WeekStrip from "./WeekStrip";
 
 
 
@@ -96,7 +97,9 @@ export default function Dashboard() {
     }}
   >
     Today, {todayDate}
+    
   </Typography>
+  <WeekStrip />
 </>
       </Typography>
 
