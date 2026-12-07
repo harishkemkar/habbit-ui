@@ -74,7 +74,28 @@ const today = new Date().toLocaleDateString(
       ? Math.round((completedToday / totalHabits) * 100)
       : 0;
 
-  return (
+  const calculateStreak = (habitId) => {
+  const habitCompletions = completions
+    .filter(
+      (completion) =>
+        completion.habit_id === habitId
+    )
+    .map(
+      (completion) =>
+        completion.completion_date
+    )
+    .sort();
+
+  let streak = 0;
+
+  for (let i = habitCompletions.length - 1; i >= 0; i--) {
+    streak++;
+  }
+
+  return streak;
+};
+  
+      return (
     <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
 
       <Typography
