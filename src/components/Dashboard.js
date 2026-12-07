@@ -15,6 +15,8 @@ import StatsCard from "./StatsCard";
 import HabitCard from "./HabitCard";
 import { getCompletions } from "../api/habits";
 
+
+
 export default function Dashboard() {
   const [habits, setHabits] = useState([]);
   const [completions, setCompletions] = useState([]);
@@ -39,6 +41,13 @@ export default function Dashboard() {
   }, []);
 
   const today = new Date().toISOString().split("T")[0];
+  const todayDate = new Date().toLocaleDateString(
+  "en-IN",
+  {
+    day: "numeric",
+    month: "long",
+  }
+);
 
   const completedToday = completions.filter(
     (completion) => completion.completion_date === today
@@ -70,7 +79,25 @@ export default function Dashboard() {
         color="text.secondary"
         gutterBottom
       >
-        Good Morning Harish 👋
+        <>
+  <Typography
+    variant="h5"
+    color="text.secondary"
+    gutterBottom
+  >
+    Good Morning Harish 👋
+  </Typography>
+
+  <Typography
+    variant="h3"
+    sx={{
+      fontWeight: "bold",
+      mb: 3,
+    }}
+  >
+    Today, {todayDate}
+  </Typography>
+</>
       </Typography>
 
       <Card
