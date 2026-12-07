@@ -39,7 +39,9 @@ export default function Dashboard() {
       });
   }, []);
 
-  const today = new Date().toISOString().split("T")[0];
+const today = new Date().toLocaleDateString(
+  "sv-SE"
+);
 
   const todayDate = new Date().toLocaleDateString(
     "en-IN",
