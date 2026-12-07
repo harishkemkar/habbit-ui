@@ -13,10 +13,8 @@ import {
 
 import StatsCard from "./StatsCard";
 import HabitCard from "./HabitCard";
-import { getCompletions } from "../api/habits";
 import WeekStrip from "./WeekStrip";
-
-
+import { getCompletions } from "../api/habits";
 
 export default function Dashboard() {
   const [habits, setHabits] = useState([]);
@@ -42,13 +40,14 @@ export default function Dashboard() {
   }, []);
 
   const today = new Date().toISOString().split("T")[0];
+
   const todayDate = new Date().toLocaleDateString(
-  "en-IN",
-  {
-    day: "numeric",
-    month: "long",
-  }
-);
+    "en-IN",
+    {
+      day: "numeric",
+      month: "long",
+    }
+  );
 
   const completedToday = completions.filter(
     (completion) => completion.completion_date === today
@@ -75,32 +74,68 @@ export default function Dashboard() {
 
   return (
     <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
+
       <Typography
         variant="h5"
         color="text.secondary"
         gutterBottom
       >
-        <>
-  <Typography
-    variant="h5"
-    color="text.secondary"
-    gutterBottom
-  >
-    Good Morning Harish 👋
-  </Typography>
+        Good Morning Harish 👋
+      </Typography>
 
-  <Typography
-    variant="h3"
-    sx={{
-      fontWeight: "bold",
-      mb: 3,
-    }}
-  >
-    Today, {todayDate}
-    
-  </Typography>
-  <WeekStrip />
-        <Card
+      <Typography
+        variant="h3"
+        sx={{
+          fontWeight: "bold",
+          mb: 3,
+        }}
+      >
+        Today, {todayDate}
+      </Typography>
+
+      <WeekStrip />
+
+      {/* Today's Habits */}
+
+      <Card sx={{ mt: 4 }}>
+        <CardContent>
+
+          <Typography
+            variant="h5"
+            gutterBottom
+          >
+            Today's Habits
+          </Typography>
+
+          <Divider sx={{ mb: 3 }} />
+
+          {habits.map((habit) => (
+            <HabitCard
+              key={habit.habit_id}
+              habitId={habit.habit_id}
+              title={habit.title}
+              frequency={habit.frequency}
+              status={habit.status}
+              weeklyCompleted={
+                completions.filter(
+                  (completion) =>
+                    completion.habit_id === habit.habit_id
+                ).length
+              }
+              weeklyTarget={
+                habit.frequency === "daily"
+                  ? 7
+                  : 1
+              }
+            />
+          ))}
+
+        </CardContent>
+      </Card>
+
+      {/* Progress Card */}
+
+      <Card
         sx={{
           mt: 3,
           mb: 4,
@@ -109,12 +144,12 @@ export default function Dashboard() {
           color: "white",
         }}
       >
-
-</>
-      </Typography>
-
         <CardContent>
-          <Typography variant="h5" gutterBottom>
+
+          <Typography
+            variant="h5"
+            gutterBottom
+          >
             Today's Progress
           </Typography>
 
@@ -134,13 +169,20 @@ export default function Dashboard() {
             {todayProgress}% Complete
           </Typography>
 
-          <Typography variant="h6" sx={{ mt: 2 }}>
+          <Typography
+            variant="h6"
+            sx={{ mt: 2 }}
+          >
             🔥 Current Streak: Coming Soon
           </Typography>
+
         </CardContent>
       </Card>
 
+      {/* Statistics */}
+
       <Grid container spacing={3}>
+
         <Grid item xs={12} md={3}>
           <StatsCard
             title="Total Habits"
@@ -168,11 +210,18 @@ export default function Dashboard() {
             value={weeklyHabits}
           />
         </Grid>
+
       </Grid>
+
+      {/* Summary */}
 
       <Card sx={{ mt: 4 }}>
         <CardContent>
-          <Typography variant="h5" gutterBottom>
+
+          <Typography
+            variant="h5"
+            gutterBottom
+          >
             Habit Summary
           </Typography>
 
@@ -197,37 +246,10 @@ export default function Dashboard() {
           <Typography>
             Weekly Habits: {weeklyHabits}
           </Typography>
+
         </CardContent>
       </Card>
 
-      <Card sx={{ mt: 4 }}>
-        <CardContent>
-          <Typography variant="h5" gutterBottom>
-            Today's Habits
-          </Typography>
-
-          <Divider sx={{ mb: 3 }} />
-
-          {habits.map((habit) => (
-<HabitCard
-  key={habit.habit_id}
-  habitId={habit.habit_id}
-  title={habit.title}
-  frequency={habit.frequency}
-  status={habit.status}
-  weeklyCompleted={
-    completions.filter(
-      (completion) =>
-        completion.habit_id === habit.habit_id
-    ).length
-  }
-  weeklyTarget={
-    habit.frequency === "daily" ? 7 : 1
-  }
-/>
-          ))}
-        </CardContent>
-      </Card>
     </Container>
   );
 }
