@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import { getHabit, deleteHabit } from "../api/habits";
+
 import {
   TextField,
   Button,
   Card,
   CardContent,
   Typography,
-  Divider
+  Divider,
 } from "@mui/material";
 
 function HabitList() {
@@ -27,7 +28,9 @@ function HabitList() {
   const handleDelete = async () => {
     try {
       await deleteHabit(userId, habitId);
+
       alert("Habit deleted");
+
       setHabit(null);
     } catch (err) {
       alert("Error deleting habit");
@@ -35,25 +38,34 @@ function HabitList() {
   };
 
   return (
-    <Card sx={{ maxWidth: 600, margin: "20px auto" }}>
+    <Card
+      sx={{
+        maxWidth: 600,
+        margin: "0 auto",
+      }}
+    >
       <CardContent>
-        <Typography variant="h5" gutterBottom>
-          Search & Manage Habits
-        </Typography>
+
         <TextField
           fullWidth
           margin="normal"
           label="User ID"
           value={userId}
-          onChange={(e) => setUserId(e.target.value)}
+          onChange={(e) =>
+            setUserId(e.target.value)
+          }
         />
+
         <TextField
           fullWidth
           margin="normal"
           label="Habit ID"
           value={habitId}
-          onChange={(e) => setHabitId(e.target.value)}
+          onChange={(e) =>
+            setHabitId(e.target.value)
+          }
         />
+
         <Button
           variant="contained"
           color="primary"
@@ -66,11 +78,27 @@ function HabitList() {
         {habit && (
           <>
             <Divider sx={{ my: 2 }} />
-            <Typography variant="h6">{habit.title}</Typography>
-            <Typography>User: {habit.user_id}</Typography>
-            <Typography>ID: {habit.habit_id}</Typography>
-            <Typography>Status: {habit.status}</Typography>
-            <Typography>Frequency: {habit.frequency}</Typography>
+
+            <Typography variant="h6">
+              {habit.title}
+            </Typography>
+
+            <Typography>
+              User: {habit.user_id}
+            </Typography>
+
+            <Typography>
+              ID: {habit.habit_id}
+            </Typography>
+
+            <Typography>
+              Status: {habit.status}
+            </Typography>
+
+            <Typography>
+              Frequency: {habit.frequency}
+            </Typography>
+
             <Button
               variant="outlined"
               color="error"
@@ -81,6 +109,7 @@ function HabitList() {
             </Button>
           </>
         )}
+
       </CardContent>
     </Card>
   );

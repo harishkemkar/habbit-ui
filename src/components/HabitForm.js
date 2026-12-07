@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { createHabit } from "../api/habits";
+
 import {
   TextField,
   Button,
   Card,
   CardContent,
-  Typography,
-  MenuItem
+  MenuItem,
 } from "@mui/material";
 
 function HabitForm() {
@@ -15,29 +15,45 @@ function HabitForm() {
     habit_id: "",
     status: "active",
     title: "",
-    frequency: ""
+    frequency: "",
   });
 
   const handleChange = (e) => {
-    setHabit({ ...habit, [e.target.name]: e.target.value });
+    setHabit({
+      ...habit,
+      [e.target.name]: e.target.value,
+    });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     try {
       const res = await createHabit(habit);
+
       alert(res.data.message);
+
+      setHabit({
+        user_id: "",
+        habit_id: "",
+        status: "active",
+        title: "",
+        frequency: "",
+      });
     } catch (err) {
       alert("Error creating habit");
     }
   };
 
   return (
-    <Card sx={{ maxWidth: 500, margin: "20px auto" }}>
+    <Card
+      sx={{
+        maxWidth: 500,
+        margin: "0 auto",
+      }}
+    >
       <CardContent>
-        <Typography variant="h5" gutterBottom>
-          Add New Habit
-        </Typography>
+
         <form onSubmit={handleSubmit}>
           <TextField
             fullWidth
@@ -47,6 +63,7 @@ function HabitForm() {
             value={habit.user_id}
             onChange={handleChange}
           />
+
           <TextField
             fullWidth
             margin="normal"
@@ -55,6 +72,7 @@ function HabitForm() {
             value={habit.habit_id}
             onChange={handleChange}
           />
+
           <TextField
             fullWidth
             margin="normal"
@@ -63,6 +81,7 @@ function HabitForm() {
             value={habit.title}
             onChange={handleChange}
           />
+
           <TextField
             fullWidth
             margin="normal"
@@ -71,6 +90,7 @@ function HabitForm() {
             value={habit.frequency}
             onChange={handleChange}
           />
+
           <TextField
             select
             fullWidth
@@ -80,9 +100,15 @@ function HabitForm() {
             value={habit.status}
             onChange={handleChange}
           >
-            <MenuItem value="active">Active</MenuItem>
-            <MenuItem value="completed">Completed</MenuItem>
+            <MenuItem value="active">
+              Active
+            </MenuItem>
+
+            <MenuItem value="completed">
+              Completed
+            </MenuItem>
           </TextField>
+
           <Button
             type="submit"
             variant="contained"
@@ -93,6 +119,7 @@ function HabitForm() {
             Create Habit
           </Button>
         </form>
+
       </CardContent>
     </Card>
   );
