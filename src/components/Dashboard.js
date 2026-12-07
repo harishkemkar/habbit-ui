@@ -100,10 +100,7 @@ export default function Dashboard() {
     
   </Typography>
   <WeekStrip />
-</>
-      </Typography>
-
-      <Card
+        <Card
         sx={{
           mt: 3,
           mb: 4,
@@ -112,6 +109,10 @@ export default function Dashboard() {
           color: "white",
         }}
       >
+
+</>
+      </Typography>
+
         <CardContent>
           <Typography variant="h5" gutterBottom>
             Today's Progress
