@@ -17,6 +17,7 @@ export default function HabitCard({
   status,
   weeklyCompleted = 0,
   weeklyTarget = 7,
+  streak = 0,
 }) {
   const handleComplete = async () => {
     const today = new Date()
@@ -66,16 +67,16 @@ export default function HabitCard({
           Frequency: {frequency}
         </Typography>
 
-        <Typography
-          variant="body2"
-          color="warning.main"
-          sx={{
-            mt: 1,
-            fontWeight: "bold",
-          }}
-        >
-          🔥 Streak: Coming Soon
-        </Typography>
+<Typography
+  variant="body2"
+  color="warning.main"
+  sx={{
+    mt: 1,
+    fontWeight: "bold",
+  }}
+>
+  🔥 Streak: {streak} Days
+</Typography>
 
         <Typography
           variant="body2"
