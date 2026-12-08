@@ -214,7 +214,15 @@ const calculateStreak = (habitId) => {
             variant="h6"
             sx={{ mt: 2 }}
           >
-            🔥 Current Streak: Coming Soon
+          🔥 Current Streak: {
+  Math.max(
+    ...habits.map((habit) =>
+      calculateStreak(habit.habit_id)
+    ),
+    0
+  )
+} Days
+
           </Typography>
 
         </CardContent>
