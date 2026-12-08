@@ -151,27 +151,39 @@ const calculateStreak = (habitId) => {
 
           <Divider sx={{ mb: 3 }} />
 
-          {habits.map((habit) => (
-           <HabitCard
-  key={habit.habit_id}
-  habitId={habit.habit_id}
-  title={habit.title}
-  frequency={habit.frequency}
-  status={habit.status}
-  weeklyCompleted={
-    completions.filter(
-      (completion) =>
-        completion.habit_id === habit.habit_id
-    ).length
-  }
-  weeklyTarget={
-    habit.frequency === "daily" ? 7 : 1
-  }
-  streak={calculateStreak(habit.habit_id)}
-   completions={completions}
-/>
-          ))}
-
+<Grid container spacing={3}>
+  {habits.map((habit) => (
+    <Grid
+      item
+      xs={12}
+      md={6}
+      key={habit.habit_id}
+    >
+      <HabitCard
+        habitId={habit.habit_id}
+        title={habit.title}
+        frequency={habit.frequency}
+        status={habit.status}
+        weeklyCompleted={
+          completions.filter(
+            (completion) =>
+              completion.habit_id ===
+              habit.habit_id
+          ).length
+        }
+        weeklyTarget={
+          habit.frequency === "daily"
+            ? 7
+            : 1
+        }
+        streak={calculateStreak(
+          habit.habit_id
+        )}
+        completions={completions}
+      />
+    </Grid>
+  ))}
+</Grid>
         </CardContent>
       </Card>
 
