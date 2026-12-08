@@ -75,7 +75,7 @@ const today = new Date().toLocaleDateString(
       : 0;
 
 const calculateStreak = (habitId) => {
-  const habitCompletions = completions
+  const dates = completions
     .filter(
       (completion) =>
         completion.habit_id === habitId
@@ -86,24 +86,19 @@ const calculateStreak = (habitId) => {
     )
     .sort();
 
-  if (habitCompletions.length === 0) {
+  if (dates.length === 0) {
     return 0;
   }
 
   let streak = 1;
 
   for (
-    let i = habitCompletions.length - 1;
+    let i = dates.length - 1;
     i > 0;
     i--
   ) {
-    const current = new Date(
-      habitCompletions[i]
-    );
-
-    const previous = new Date(
-      habitCompletions[i - 1]
-    );
+    const current = new Date(dates[i]);
+    const previous = new Date(dates[i - 1]);
 
     const diff =
       (current - previous) /
