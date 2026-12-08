@@ -1,3 +1,5 @@
+import HabitHeatmap from "./HabitHeatmap";
+
 import {
   Card,
   CardContent,
@@ -18,6 +20,7 @@ export default function HabitCard({
   weeklyCompleted = 0,
   weeklyTarget = 7,
   streak = 0,
+  completions = [],
 }) {
   const handleComplete = async () => {
     const today = new Date()
@@ -76,6 +79,10 @@ export default function HabitCard({
   }}
 >
   🔥 Streak: {streak} Days
+  <HabitHeatmap
+  habitId={habitId}
+  completions={completions}
+/>
 </Typography>
 
         <Typography

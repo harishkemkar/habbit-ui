@@ -168,6 +168,7 @@ const calculateStreak = (habitId) => {
     habit.frequency === "daily" ? 7 : 1
   }
   streak={calculateStreak(habit.habit_id)}
+   completions={completions}
 />
           ))}
 
